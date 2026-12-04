@@ -47,7 +47,7 @@
         min-block-size: 100vh;
         min-block-size: 100svh;
         margin: 0;
-        padding: 32px 20px 120px;
+        padding: 32px 20px;
         background: #08090d;
       }
 
@@ -111,8 +111,7 @@
         transition: color 0.15s, box-shadow 0.15s;
       }
 
-      a:focus-visible,
-      button:focus-visible {
+      a:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 4px;
       }
@@ -156,53 +155,6 @@
         color: #fff;
       }
 
-      .consent {
-        position: fixed;
-        inset-inline: 0;
-        inset-block-end: 0;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 10px 16px;
-        padding: 12px 16px;
-        border-block-start: 1px solid var(--line);
-        background: #0d0e14;
-        font-size: 13px;
-        color: var(--muted);
-      }
-
-      .consent[hidden] {
-        display: none;
-      }
-
-      .consent p {
-        flex: 1 1 240px;
-        max-inline-size: 520px;
-        margin: 0;
-      }
-
-      .consent div {
-        display: flex;
-        gap: 8px;
-      }
-
-      .consent button {
-        min-block-size: 36px;
-        padding: 0 16px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: transparent;
-        font: inherit;
-        color: #e4cff8;
-        cursor: pointer;
-      }
-
-      .consent button:hover {
-        border-color: var(--pink);
-        color: #fff;
-      }
-
       @media (prefers-reduced-motion: reduce) {
         a {
           transition: none;
@@ -227,32 +179,15 @@
       <p class="by">A playlist by <a href="/">Tannhäuser Gate</a></p>
     </main>
 
-    <div class="consent" id="consent" role="region" aria-label="Measurement" hidden>
-      <p>One Meta pixel counts visits and clicks on the button, to see whether an ad for this playlist worked. Nothing else is tracked.</p>
-      <div>
-        <button type="button" id="consent-yes">Allow</button>
-        <button type="button" id="consent-no">No thanks</button>
-      </div>
-    </div>
-
     <script>
       (function () {
-        // Meta pixel (dataset) ID. Empty = no pixel, no consent bar.
+        // Meta pixel (dataset) ID. Empty = no pixel.
         var PIXEL_ID = '';
-        var KEY = 'tg-measure';
-        var loaded = false;
 
-        function recall() {
-          try { return localStorage.getItem(KEY); } catch (e) { return null; }
-        }
-
-        function remember(value) {
-          try { localStorage.setItem(KEY, value); } catch (e) {}
-        }
-
-        // Visitors whose clock is on a European time zone are asked first
-        // (EEA, UK and Switzerland require opt-in for this kind of cookie).
-        function needsConsent() {
+        // The pixel is for ads shown in the United States only. Visitors whose
+        // clock is on a European time zone (EEA, UK, Switzerland: opt-in
+        // required) are never tracked: nothing loads for them.
+        function european() {
           try {
             var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
             return !zone || /^(Europe|Atlantic|Arctic)\//.test(zone);
@@ -261,47 +196,22 @@
           }
         }
 
-        function loadPixel() {
-          if (loaded || !PIXEL_ID) return;
-          loaded = true;
-          !function (f, b, e, v, n, t, s) {
-            if (f.fbq) return; n = f.fbq = function () {
-              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-            };
-            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-            n.queue = []; t = b.createElement(e); t.async = !0;
-            t.src = v; s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s);
-          }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', PIXEL_ID);
-          fbq('track', 'PageView');
-        }
+        if (!PIXEL_ID || european()) return;
 
-        var bar = document.getElementById('consent');
-
-        if (PIXEL_ID) {
-          var choice = recall();
-          if (choice === 'yes' || (choice !== 'no' && !needsConsent())) {
-            loadPixel();
-          } else if (choice !== 'no') {
-            bar.hidden = false;
-          }
-        }
-
-        document.getElementById('consent-yes').addEventListener('click', function () {
-          remember('yes');
-          bar.hidden = true;
-          loadPixel();
-        });
-
-        document.getElementById('consent-no').addEventListener('click', function () {
-          remember('no');
-          bar.hidden = true;
-        });
+        !function (f, b, e, v, n, t, s) {
+          if (f.fbq) return; n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+          n.queue = []; t = b.createElement(e); t.async = !0;
+          t.src = v; s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', PIXEL_ID);
+        fbq('track', 'PageView');
 
         // Report the button press, then go to Spotify.
         document.getElementById('listen').addEventListener('click', function (event) {
-          if (!loaded || !window.fbq) return;
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
           event.preventDefault();
           var href = this.href;
