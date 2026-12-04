@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#08090d">
+    <meta name="description" content="Retrograde: a synthwave, retrowave and outrun playlist on Spotify.">
+    <title>Retrograde | Synthwave, Retrowave, Outrun</title>
+    <link rel="canonical" href="https://tannhausergate.music/retrograde/">
+    <meta property="og:type" content="music.playlist">
+    <meta property="og:title" content="Retrograde | Synthwave, Retrowave, Outrun">
+    <meta property="og:description" content="Night drives, wet streets, neon signs. A playlist on Spotify.">
+    <meta property="og:url" content="https://tannhausergate.music/retrograde/">
+    <meta property="og:image" content="https://tannhausergate.music/retrograde/cover.jpg">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Grotesk:wght@400;500&display=swap">
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        background: #08090d;
+        color: #e4cff8;
+        --pink: #ff3d8f;
+        --pink-soft: #ff5c9f;
+        --muted: #b9aed0;
+        --line: #3a3050;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 100vh;
+        min-block-size: 100svh;
+        margin: 0;
+        padding: 32px 20px 120px;
+        background: #08090d;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        inline-size: 100%;
+        max-inline-size: 420px;
+        text-align: center;
+      }
+
+      .cover {
+        display: block;
+        inline-size: min(100%, 300px);
+        block-size: auto;
+        aspect-ratio: 1;
+        border-radius: 12px;
+        box-shadow: 0 0 60px rgb(255 61 143 / 0.22);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Syncopate, "Space Grotesk", sans-serif;
+        font-size: clamp(24px, 7.6vw, 34px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 0 0 22px rgb(255 61 143 / 0.6);
+      }
+
+      .genres {
+        margin: 6px 0 0;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .tagline,
+      .artists {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .tagline {
+        font-size: 18px;
+        color: #e4cff8;
+      }
+
+      .artists {
+        font-size: 15px;
+      }
+
+      a {
+        color: inherit;
+        transition: color 0.15s, box-shadow 0.15s;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 4px;
+      }
+
+      .listen {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        inline-size: 100%;
+        min-block-size: 60px;
+        margin-block-start: 6px;
+        padding: 0 26px;
+        border: 1px solid var(--pink);
+        border-radius: 999px;
+        background: var(--pink);
+        box-shadow: 0 0 26px rgb(255 61 143 / 0.5);
+        font-size: 18px;
+        font-weight: 500;
+        color: #14060d;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .listen:hover {
+        box-shadow: 0 0 36px rgb(255 61 143 / 0.75);
+      }
+
+      .by {
+        margin: 4px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .by a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.35em;
+      }
+
+      .by a:hover {
+        color: #fff;
+      }
+
+      .consent {
+        position: fixed;
+        inset-inline: 0;
+        inset-block-end: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px 16px;
+        padding: 12px 16px;
+        border-block-start: 1px solid var(--line);
+        background: #0d0e14;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .consent[hidden] {
+        display: none;
+      }
+
+      .consent p {
+        flex: 1 1 240px;
+        max-inline-size: 520px;
+        margin: 0;
+      }
+
+      .consent div {
+        display: flex;
+        gap: 8px;
+      }
+
+      .consent button {
+        min-block-size: 36px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        font: inherit;
+        color: #e4cff8;
+        cursor: pointer;
+      }
+
+      .consent button:hover {
+        border-color: var(--pink);
+        color: #fff;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        a {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="cover" src="cover.jpg" width="300" height="300" alt="Retrograde playlist cover" onerror="this.remove()">
+
+      <header>
+        <h1>Retrograde</h1>
+        <p class="genres">Synthwave · Retrowave · Outrun</p>
+      </header>
+
+      <p class="tagline">Night drives, wet streets, neon signs.</p>
+      <p class="artists">The Midnight, Gunship, FM-84, Kavinsky, Carpenter Brut, Scandroid, Essenger, Tannhäuser Gate.</p>
+
+      <a class="listen" id="listen" href="https://open.spotify.com/playlist/0xz21t3Uag0zKPQUIsscto">Listen on Spotify <span aria-hidden="true">↗</span></a>
+
+      <p class="by">A playlist by <a href="/">Tannhäuser Gate</a></p>
+    </main>
+
+    <div class="consent" id="consent" role="region" aria-label="Measurement" hidden>
+      <p>One Meta pixel counts visits and clicks on the button, to see whether an ad for this playlist worked. Nothing else is tracked.</p>
+      <div>
+        <button type="button" id="consent-yes">Allow</button>
+        <button type="button" id="consent-no">No thanks</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // Meta pixel (dataset) ID. Empty = no pixel, no consent bar.
+        var PIXEL_ID = '';
+        var KEY = 'tg-measure';
+        var loaded = false;
+
+        function recall() {
+          try { return localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+
+        function remember(value) {
+          try { localStorage.setItem(KEY, value); } catch (e) {}
+        }
+
+        // Visitors whose clock is on a European time zone are asked first
+        // (EEA, UK and Switzerland require opt-in for this kind of cookie).
+        function needsConsent() {
+          try {
+            var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            return !zone || /^(Europe|Atlantic|Arctic)\//.test(zone);
+          } catch (e) {
+            return true;
+          }
+        }
+
+        function loadPixel() {
+          if (loaded || !PIXEL_ID) return;
+          loaded = true;
+          !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', PIXEL_ID);
+          fbq('track', 'PageView');
+        }
+
+        var bar = document.getElementById('consent');
+
+        if (PIXEL_ID) {
+          var choice = recall();
+          if (choice === 'yes' || (choice !== 'no' && !needsConsent())) {
+            loadPixel();
+          } else if (choice !== 'no') {
+            bar.hidden = false;
+          }
+        }
+
+        document.getElementById('consent-yes').addEventListener('click', function () {
+          remember('yes');
+          bar.hidden = true;
+          loadPixel();
+        });
+
+        document.getElementById('consent-no').addEventListener('click', function () {
+          remember('no');
+          bar.hidden = true;
+        });
+
+        // Report the button press, then go to Spotify.
+        document.getElementById('listen').addEventListener('click', function (event) {
+          if (!loaded || !window.fbq) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+          event.preventDefault();
+          var href = this.href;
+          fbq('trackCustom', 'ListenOnSpotify');
+          setTimeout(function () { window.location.href = href; }, 250);
+        });
+      })();
+    </script>
+  </body>
+</html>
