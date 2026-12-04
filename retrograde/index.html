@@ -184,19 +184,19 @@
         // Meta pixel (dataset) ID. Empty = no pixel.
         var PIXEL_ID = '';
 
-        // The pixel is for ads shown in the United States only. Visitors whose
-        // clock is on a European time zone (EEA, UK, Switzerland: opt-in
-        // required) are never tracked: nothing loads for them.
-        function european() {
+        // The pixel is for ads shown in the United States only. It loads only
+        // when the visitor's clock is on a US time zone; everyone else
+        // (Europe, Canada, anywhere) is never tracked.
+        function unitedStates() {
           try {
             var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            return !zone || /^(Europe|Atlantic|Arctic)\//.test(zone);
+            return /^(US\/|Pacific\/Honolulu$|America\/(New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Indiana\/|Indianapolis$|Kentucky\/|Louisville$|North_Dakota\/))/.test(zone);
           } catch (e) {
-            return true;
+            return false;
           }
         }
 
-        if (!PIXEL_ID || european()) return;
+        if (!PIXEL_ID || !unitedStates()) return;
 
         !function (f, b, e, v, n, t, s) {
           if (f.fbq) return; n = f.fbq = function () {
