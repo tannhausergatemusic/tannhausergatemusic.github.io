@@ -225,6 +225,7 @@
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
           event.preventDefault();
           var href = this.href;
+          fbq('track', 'ViewContent', { content_name: 'Retrograde playlist' });
           fbq('trackCustom', 'ListenOnSpotify');
           setTimeout(function () { window.location.href = href; }, 250);
         });
